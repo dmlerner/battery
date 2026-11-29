@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Battery Left</string>
+    <string name="tile_label">Battery left</string>
+    <string name="comp_percent_first">Battery: % | time left</string>
+    <string name="comp_time_first">Battery: time left | %</string>
+    <string name="comp_one_line">Battery: % and time, one line</string>
+</resources>

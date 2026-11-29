@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application>
+        <!-- Starts sampling after boot or an update, and on an explicit broadcast from tools/install.sh. -->
+        <receiver
+            android:name="com.batteryleft.shared.StartReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <!-- adb export of samples.csv (see SamplesProvider); only the adb shell holds DUMP. -->
+        <provider
+            android:name="com.batteryleft.shared.SamplesProvider"
+            android:authorities="com.batteryleft.samples"
+            android:exported="true"
+            android:readPermission="android.permission.DUMP" />
+    </application>
+</manifest>

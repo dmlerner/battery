@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Battery with a clock hand: battery time left. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path android:fillColor="#FF16242C" android:pathData="M24,0a24,24 0,1 1,0 48a24,24 0,1 1,0 -48z" />
+    <path android:fillColor="#FFE0E0E0" android:pathData="M20,9h8v3h-8z" />
+    <path android:fillColor="#FFE0E0E0" android:pathData="M16,12h16v27h-16z" />
+    <path android:fillColor="#FF16242C" android:pathData="M18.5,14.5h11v22h-11z" />
+    <path android:fillColor="#FF4CAF50" android:pathData="M18.5,24h11v12.5h-11z" />
+</vector>

@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Battery Left</string>
+    <string name="widget_label">Battery left</string>
+    <string name="widget_description">Battery percent and how long it will last</string>
+</resources>
