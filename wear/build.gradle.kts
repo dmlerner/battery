@@ -19,7 +19,13 @@ android {
     buildTypes {
         release {
             // Signed with the debug keystore via android.injected.signing.* in gradle.properties.
-            isMinifyEnabled = false
+            // R8 + resource shrinking (magic-todo 6ab3): Wear Compose benefits from minified release + AOT speed.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
     compileOptions {

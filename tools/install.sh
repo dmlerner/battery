@@ -10,6 +10,9 @@ APK="$DIR/$KIND/build/outputs/apk/release/$KIND-release.apk"
 [ -f "$APK" ] || { echo "no $APK; run ./gradlew assembleRelease" >&2; exit 1; }
 FRESH=0; adb -s "$SERIAL" shell pm path com.batteryleft >/dev/null 2>&1 || FRESH=1
 adb -s "$SERIAL" install -r "$APK"
+if [ "$KIND" = wear ]; then
+  adb -s "$SERIAL" shell cmd package compile -f -m speed com.batteryleft >/dev/null || true
+fi
 # Explicit broadcast starts the process: schedules the 15-min sampler and takes the first reading.
 adb -s "$SERIAL" shell am broadcast -n com.batteryleft/com.batteryleft.shared.StartReceiver >/dev/null
 adb -s "$SERIAL" shell dumpsys deviceidle whitelist +com.batteryleft >/dev/null || true
